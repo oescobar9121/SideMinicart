@@ -1,0 +1,209 @@
+//
+//  Common
+//  _____________________________________________
+
+& when (@media-common = true) {
+    .minicart-wrapper .block-minicart li.product-item {
+        padding: var(--minicart-item__padding, 4px 0 16px);
+
+        &:not(:first-child) {
+            border-top: 1px solid @minicart-color__gray-light;
+        }
+
+        &:not(:last-child) {
+            margin-bottom: var(--minicart-items__separation, 16px);
+        }
+
+        > .product {
+            display: grid;
+            grid-template-columns: var(--minicart-product__columns, 150px auto);
+        }
+
+        .product-item-photo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-container {
+            min-width: var(--minicart-product-img__min-width, ~'calc(100% - 40px)');
+            margin: 0 auto;
+        }
+
+        .product-item-details {
+            display: grid;
+            grid-template-areas:
+                var(
+                    --minicart-item-details__areas,
+                    'name actions'
+                    'brand actions'
+                    'pricing actions'
+                );
+        }
+
+        .product-item-name {
+            grid-area: name;
+            margin: var(--minicart-product-name__margin, 40px 0 8px);
+            font-size: ~'clamp(14px, 1.8vw, 16px)';
+            font-weight: bold;
+            color: @minicart-color__black-light;
+
+            a {
+                display: -webkit-box;
+                overflow: hidden;
+                line-height: 1.2;
+                text-overflow: ellipsis;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+            }
+        }
+
+        .product-item-brand { // TODO: Create element in template
+            grid-area: brand;
+            font-size: ~'clamp(12px, 1.7vw, 16px)';
+            font-weight: bold;
+            color: @minicart-color__gray-dark;
+        }
+
+        .product-item-pricing {
+            grid-area: pricing;
+
+            .price {
+                font-size: var(--product-price__font-size, ~'clamp(20px, 2.5vw, 28px)');
+                font-weight: var(--product-price__font-weight, bold);
+                color: @minicart-color__blue;
+                letter-spacing: -.8px;
+
+                &-container {
+                    margin: var(--minicart-product-price__margin, 0 0);
+                }
+            }
+
+            .details-qty {
+                display: grid;
+                grid-template-areas:
+                    var(
+                        --minicart-qty__areas,
+                        'input minus plus'
+                    );
+                grid-template-columns: repeat(3, min-content);
+                grid-auto-rows: var(--minicart-qty__auto-rows, 36px);
+                margin: var(--minicart-qty__margin, 12px 0 0);
+            }
+
+            input,
+            button {
+                height: 100%;
+                padding: 0;
+                margin: 0;
+                font-size: 16px;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            input {
+                grid-area: input;
+                width: var(--minicart-qty-input__width, 66px);
+                text-align: center;
+                background-color: @minicart-color__gray-extra-light;
+            }
+
+            button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: var(--minicart-qty-button__width, 32px);
+                height: 100%;
+                font-weight: bold;
+                background-color: @minicart-color__gray-light;
+            }
+
+            button.update-cart-item {
+                display: none;
+            }
+
+            .decrease {
+                grid-area: minus;
+            }
+
+            .increase {
+                grid-area: plus;
+            }
+        }
+
+        .manufacturer {
+            grid-area: brand;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: @minicart-color__gray-dark;
+        }
+
+        .old-price {
+            margin: var(--minicart-old-price__margin, 5px 0);
+            font-size: @font-size__s;
+            font-weight: 600;
+            color: @minicart-color__black;
+            text-decoration: line-through;
+        }
+
+        .offer-label {
+            font-size: @font-size__s;
+            font-weight: normal;
+            color: @minicart-color__blue_light;
+            text-transform: uppercase;
+        }
+
+        .toggle {
+            position: relative;
+
+            &::after {
+                .absolute-vertical-center();
+                .localized-background-icon('icon-collapsible-blue', 24px, 24px, 'OEscobar_SideMinicart');
+
+                transition: all .3s ease-out;
+            }
+
+            &[aria-expanded='true']::after {
+                transform: translateY(-50%) rotate(-180deg);
+            }
+        }
+
+        .options.list {
+            display: flex;
+
+            .label {
+                margin-right: 4px;
+            }
+
+            dt.label:not(:first-of-type) {
+                margin-left: 8px;
+            }
+        }
+
+        .actions {
+            display: flex;
+            grid-area: actions;
+            justify-content: flex-end;
+            margin: var(--minicart-actions__margin, 0);
+
+            a {
+                position: relative;
+                display: block;
+                width: var(--minicart-action__size, 24px);
+                height: var(--minicart-action__size, 24px);
+                font-size: 0;
+            }
+
+            .edit::before {
+                .localized-background-icon('icon-edit', 100%, 100%, 'OEscobar_SideMinicart');
+                .absolute-center();
+            }
+
+            .delete::before {
+                .localized-background-icon('icon-delete', 100%, 100%, 'OEscobar_SideMinicart');
+                .absolute-center();
+            }
+        }
+    }
+}

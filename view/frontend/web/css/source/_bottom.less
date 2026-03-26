@@ -1,0 +1,92 @@
+//
+//  Common
+//  _____________________________________________
+
+& when (@media-common = true) {
+    body.minicart-opened {
+        overflow: hidden;
+    }
+
+    .minicart-wrapper .block-minicart .minicart-bottom {
+        height: var(--minicart-bottom__height, 150px);
+
+        .loader img {
+            max-width: 28px;
+        }
+
+        .subtotal {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--minicart-subtotal__padding, 16px 20px);
+            margin: var(--minicart-subtotal__margin, 0 -20px 16px);
+            font-weight: bold;
+            color: @minicart-color__black-light;
+            background-color: @minicart-color__gray-extra-light;
+
+            .label {
+                font-size: ~'clamp(16px, 1.8vw, 18px)';
+            }
+
+            .amount span {
+                font-size: 20px;
+            }
+        }
+
+        .actions .main {
+            display: flex;
+            align-items: center;
+            justify-content: var(--main-actions__justify, space-between);
+            padding: var(--main-actions__padding, 8px 0);
+            margin: var(--main-actions__margin, 0 0 6px);
+            border-top: var(--main-actions__border-top, 1px solid @minicart-color__gray);
+            border-bottom: var(--main-actions__border-bottom, 1px solid @minicart-color__gray);
+
+            .action-wrapper {
+                flex: 1;
+                max-width: var(--action-wrapper__max-width, auto);
+
+                &:last-of-type {
+                    margin-left: var(--minicart-main-actions__separation, 10px);
+                }
+            }
+
+            a,
+            button {
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                min-height: var(--minicart-actions__min-height, 40px);
+                font-size: 16px;
+                font-weight: bold;
+                border-radius: var(--minicart-actions__border-radius, 40px);
+            }
+
+            button.primary.action:hover {
+                color: @minicart-color__blue;
+                background: @minicart-color__white;
+            }
+
+            .primary.action {
+                background-color: @minicart-color__blue;
+            }
+
+            a {
+                color: @minicart-color__black-light;
+                border: 1px solid @minicart-color__black-light;
+            }
+        }
+
+        .actions .additional {
+            text-align: center;
+
+            a {
+                font-size: ~'clamp(12px, 1.8vw, 16px)';
+                font-weight: bold;
+                color: @minicart-color__black-light;
+                text-decoration: underline;
+            }
+        }
+    }
+}

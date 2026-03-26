@@ -1,0 +1,24 @@
+{
+    "name": "oescobar/module-sideminicart",
+    "description": "Sliding minicart for magento 2",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "MIT"
+    ],
+    "authors": [
+        {
+            "name": "Osvaldo Escobar Arrieta",
+            "email": "oescobar2101@gmail.com",
+            "role": "Magento Developer"
+        }
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "OEscobar\\SideMinicart\\": ""
+        }
+    }
+}

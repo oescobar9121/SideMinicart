@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2023 - Osvaldo Escobar Arrieta
+ * @author      Osvaldo Escobar Arrieta
+ * @date        11/14/23, 08:00 AM
+ * @category    OEscobar
+ * @module      OEscobar/SideMinicart
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <oescobar_sideminicart>
+            <general>
+                <is_show_subtotal_enabled>0</is_show_subtotal_enabled>
+                <is_show_grand_total_enabled>0</is_show_grand_total_enabled>
+            </general>
+        </oescobar_sideminicart>
+    </default>
+</config>

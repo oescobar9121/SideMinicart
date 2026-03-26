@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2023 - Osvaldo Escobar Arrieta
+ * @author      Osvaldo Escobar Arrieta
+ * @date        10/25/23, 08:00 PM
+ * @category    OEscobar
+ * @module      OEscobar/SideMinicart
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <referenceBlock name="minicart" template="OEscobar_SideMinicart::cart/minicart.phtml">
+                <arguments>
+                    <argument name="jsLayout" xsi:type="array">
+                        <item name="components" xsi:type="array">
+                            <item name="minicart_content" xsi:type="array">
+                                <item name="config" xsi:type="array">
+                                    <item name="template" xsi:type="string">OEscobar_SideMinicart/minicart/content</item>
+                                </item>
+                                <item name="children" xsi:type="array">
+                                    <item name="item.renderer" xsi:type="array">
+                                        <item name="config" xsi:type="array">
+                                            <item name="template" xsi:type="string">OEscobar_SideMinicart/minicart/item/default</item>
+                                        </item>
+                                    </item>
+                                    <item name="grand.total.container" xsi:type="array">
+                                        <item name="component" xsi:type="string">uiComponent</item>
+                                        <item name="config" xsi:type="array">
+                                            <item name="displayArea" xsi:type="string">grandTotalContainer</item>
+                                        </item>
+                                        <item name="children" xsi:type="array">
+                                            <item name="grandTotal" xsi:type="array">
+                                                <item name="component" xsi:type="string">uiComponent</item>
+                                                <item name="config" xsi:type="array">
+                                                    <item name="template" xsi:type="string">OEscobar_SideMinicart/minicart/grand-total</item>
+                                                </item>
+                                                <item name="children" xsi:type="array">
+                                                    <item name="grand.total.totals" xsi:type="array">
+                                                        <item name="component" xsi:type="string">OEscobar_SideMinicart/js/view/checkout/minicart/grand-total/totals</item>
+                                                        <item name="config" xsi:type="array">
+                                                            <item name="template" xsi:type="string">OEscobar_SideMinicart/minicart/grand-total/totals</item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </argument>
+                    <argument name="side_minicart_view_model" xsi:type="object">OEscobar\SideMinicart\ViewModel\SideMinicartViewModel</argument>
+                </arguments>
+            </referenceBlock>
+        </referenceContainer>
+    </body>
+</page>

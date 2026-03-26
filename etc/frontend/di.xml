@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2023 - Osvaldo Escobar Arrieta
+ * @author      Osvaldo Escobar Arrieta
+ * @date        11/10/23, 05:00 PM
+ * @category    OEscobar
+ * @module      OEscobar/SideMinicart
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Modify the cart subtotal value and add tax field-->
+    <type name="Magento\Checkout\CustomerData\Cart">
+        <plugin name="ModifyCartSubtotal" type="OEscobar\SideMinicart\Plugin\CartPlugin" />
+        <plugin name="GetTaxAmount" type="OEscobar\SideMinicart\Plugin\AddTaxToSectionData" />
+    </type>
+</config>

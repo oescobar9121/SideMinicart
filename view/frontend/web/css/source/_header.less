@@ -1,0 +1,46 @@
+//
+//  Common
+//  _____________________________________________
+
+& when (@media-common = true) {
+    .minicart-wrapper > .showcart {
+        position: relative;
+        display: block;
+        width: var(--shocart-action__size, 20px);
+        height: var(--shocart-action__size, 20px);
+        box-shadow: none;
+
+        &::before {
+            .localized-background-icon('icon-shopping-cart', 100%, 100%, 'OEscobar_SideMinicart');
+            .absolute-center();
+        }
+
+        span.counter-label,
+        span.text {
+            display: none;
+        }
+
+        .counter-number {
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: var(--minicart-counter__size, 20px);
+            height: var(--minicart-counter__size, 20px);
+            font-size: @font-size__s;
+            color: @minicart-color__white;
+            background-color: @minicart-color__blue;
+            border-radius: 50%;
+        }
+
+        .loading-mask {
+            display: none;
+        }
+    }
+
+    .minicart-wrapper ._block-content-loading {
+        position: unset;
+    }
+}

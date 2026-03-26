@@ -1,0 +1,29 @@
+& when (@media-target = 'desktop'), (@media-target = 'all') {
+    @media only screen and (min-width: (@screen__m - 1)) and (max-width: (@screen__l + 1px)) {
+        .minicart-wrapper .block-minicart.opened {
+            --minicart-block__width: 520px;
+            --action-wrapper__max-width: auto;
+            --minicart-main-action__max-width: auto;
+        }
+
+        .minicart-wrapper > .showcart::after {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: var(--minicart-backfrop__z-index, -5);
+            width: ~'calc(100vw - var(--minicart-block__width, min(580px, 40.25vw)))';
+            content: '';
+            background-color: @minicart-color__black;
+            opacity: var(--mincart-backdrop__opacity, 0);
+            transition: all .25s ease-out;
+            transform: var(--minicart-backdrop__transform, translateX(-100%));
+        }
+
+        .minicart-opened {
+            --minicart-backfrop__z-index: 50;
+            --mincart-backdrop__opacity: .5;
+            --minicart-backdrop__transform: translateX(0);
+        }
+    }
+}

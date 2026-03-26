@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2026 Osvaldo Escobar Arrieta
+ * @author      Osvaldo Escobar Arrieta
+ * @category    OEscobar
+ * @module      OEscobar/SideMinicart
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="oescobar" translate="label" sortOrder="260">
+            <label>OEscobar</label>
+        </tab>
+        <section id="oescobar_sideminicart" translate="label" sortOrder="260" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Side Minicart</label>
+            <tab>oescobar</tab>
+            <resource>OEscobar_SideMinicart::side_minicart_management</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Configuration</label>
+                <field id="is_show_subtotal_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="1" canRestore="1">
+                    <label>Enable Show Subtotal</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="is_show_grand_total_enabled" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1" canRestore="1">
+                    <label>Enable Show Grand Total</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,150 @@
+//
+//  Desktop
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__l) {
+    .minicart-wrapper > .showcart::after {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: var(--minicart-backfrop__z-index, -5);
+        width: ~'calc(100vw - var(--minicart-block__width, min(580px, 40.25vw)))';
+        content: '';
+        background-color: @minicart-color__black;
+        opacity: var(--mincart-backdrop__opacity, 0);
+        transition: all .25s ease-out;
+        transform: var(--minicart-backdrop__transform, translateX(-100%));
+    }
+
+    .minicart-opened {
+        --minicart-backfrop__z-index: 50;
+        --mincart-backdrop__opacity: .5;
+        --minicart-backdrop__transform: translateX(0);
+    }
+
+    .minicart-wrapper .block-minicart {
+        --minicart-block__width: ~'min(580px, 40.25vw)';
+
+        .product-item-pricing {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    .minicart-wrapper {
+        --minicart-block__padding: ~'min(56px, 6.3vh) min(52px, 3.6vw) min(16px, 2vh)';
+        --minicart-content-wrapper__rows: ~'min(88px, 9.7vh)' ~'calc(100% - min(88px, 9.7vh))';
+        --minicart-actions__min-height: ~'min(60px, 6.6vh)';
+        --main-actions__padding: 0 0 ~'min(24px, 2.6vh)' 0;
+        --main-actions__margin: 0 0 16px;
+        --minicart-bottom__height: ~'min(210px, 23.4vh)';
+        --minicart-subtotal__padding: ~'min(18px, 2vh) min(52px, 3.6vw)';
+        --minicart-subtotal__margin: 0 ~'calc(-1 * min(52px, 3.6vw))' ~'min(16px, 1.75vh)';
+        --minicart-qty__areas:
+            'input plus'
+            'input minus';
+        --minicart-qty__auto-rows: 24px;
+        --minicart-qty-input__width: 60px;
+        --minicart-product-price__margin: 0;
+        --minicart-actions__margin: 2px 0 8px;
+        --minicart-items__padding: 0;
+        --minicart-old-price__margin: 0;
+        --minicart-qty__margin: 0;
+        --action-wrapper__max-width: ~'min(192px, 13.3vw)';
+        --main-actions__justify: space-around;
+        --minicart-block-title__margin: 0 0 ~'min(24px, 2.6vh)';
+        --main-actions__border-top: 0;
+        --product-price__font-weight: 600;
+        --product-price__font-size: 16px;
+        --minicart-product-name__margin: ~'min(16px, 2vh)' 0 0;
+        --minicart-item-details__areas:
+            'name name'
+            'brand actions'
+            'details actions'
+            'pricing pricing';
+        --minicart-items__separation: 2px;
+        --minicart-item__padding: 4px 0 8px;
+
+        .product.options {
+            grid-area: details;
+            margin: 2px 0 4px;
+
+            .toggle {
+                cursor: pointer;
+            }
+        }
+
+        .actions {
+            align-self: flex-end;
+        }
+
+        .block.block-minicart .product-item-pricing {
+            display: grid;
+            grid-template-areas:
+                'label label qty'
+                'price old-price qty';
+            grid-template-rows: 20px max-content;
+            /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+            grid-template-columns: max-content 1fr max-content;
+            column-gap: 18px;
+
+            .price-container {
+                grid-area: price;
+                height: 100%;
+            }
+
+            .offer-label {
+                grid-area: label;
+            }
+
+            .old-price {
+                grid-area: old-price;
+                height: 100%;
+                margin-top: 4px;
+            }
+
+            .details-qty {
+                grid-area: qty;
+            }
+        }
+
+        .minicart-bottom .actions .main {
+            a,
+            button {
+                max-width: var(--minicart-main-action__max-width, ~'min(192px, 13.3vw)');
+            }
+        }
+
+        [data-action='scroll'] {
+            position: relative;
+            border-top: 1px solid @minicart-color__gray;
+
+            &::before {
+                position: absolute;
+                bottom: 20px;
+                left: 0;
+                z-index: 10;
+                width: 100%;
+                height: 1px;
+                content: '';
+                background-color: @minicart-color__gray;
+            }
+
+            &::after {
+                position: absolute;
+                bottom: 20px;
+                left: 0;
+                z-index: 5;
+                width: 100%;
+                height: ~'min(120px, 13.3vh)';
+                content: '';
+            }
+
+            &.hide-shadow::after {
+                display: none;
+            }
+        }
+    }
+}

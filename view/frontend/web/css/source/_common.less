@@ -1,0 +1,57 @@
+//
+//  Common
+//  _____________________________________________
+
+& when (@media-common = true) {
+    .minicart-wrapper .block-minicart {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: var(--minicart-block__z-index, -1);
+        box-sizing: border-box;
+        width: var(--minicart-block__width, 100vw);
+        padding: var(--minicart-block__padding, 24px 20px 20px);
+        margin: var(--minicart-block__margin, 0);
+        background-color: @minicart-color__white;
+        opacity: var(--minicart-block__opacity, 0);
+        transition: all .25s ease-out;
+        transform: var(--minicart-block__transform, translateX(100%));
+
+        &.opened {
+            --minicart-block__z-index: 400;
+            --minicart-block__opacity: 1;
+            --minicart-block__transform: translateX(0);
+        }
+
+        > div {
+            position: relative;
+            display: grid;
+            grid-template-rows: var(--minicart-content-wrapper__rows, 100px ~'calc(100% - 100px)');
+            width: 100%;
+            height: 100%;
+        }
+
+        .block-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .minicart-items-wrapper {
+            height: ~'calc(100% - var(--minicart-bottom__height, 150px))';
+        }
+
+        ol.minicart-items {
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            max-height: ~'calc(100% - 20px)';
+            padding: var(--minicart-items__padding, 0);
+            margin: 0;
+            overflow-y: auto;
+            list-style-type: none;
+        }
+    }
+}
